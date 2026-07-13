@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqsha Ilham Fatahillah — Portofolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2EEE3;
+    --paper-dark:#E7DFC9;
+    --blueprint:#1C3A5E;
+    --blueprint-light:#2F5479;
+    --accent:#E35B27;
+    --grid:#C7D2CE;
+    --graphite:#55606B;
+    --ink-soft: rgba(28,58,94,0.65);
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'IBM Plex Sans', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--blueprint);
+    font-family:var(--font-body);
+    line-height:1.6;
+  }
+  a{ color:inherit; }
+
+  .grid-bg{
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size:32px 32px;
+  }
+
+  /* ---------- Title block header ---------- */
+  header.sheet{
+    position:relative;
+    padding:28px 6vw 40px;
+    border-bottom:2px solid var(--blueprint);
+  }
+  .titleblock{
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .tb-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--graphite);
+    margin-bottom:60px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .tb-top span.label{ color:var(--ink-soft); }
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(2.4rem, 7vw, 5rem);
+    line-height:0.98;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:clamp(13px,1.6vw,16px);
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    margin-bottom:28px;
+  }
+  .tb-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    border-top:1px solid var(--blueprint);
+    margin-top:34px;
+  }
+  .tb-cell{
+    border-right:1px solid var(--blueprint);
+    padding:12px 16px;
+    font-family:var(--font-mono);
+    font-size:11px;
+  }
+  .tb-cell:last-child{ border-right:none; }
+  .tb-cell .k{
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    display:block;
+    margin-bottom:4px;
+    font-size:10px;
+  }
+  .tb-cell .v{ font-size:12.5px; }
+  .compass{
+    position:absolute;
+    right:6vw;
+    top:28px;
+    width:64px;
+    height:64px;
+    opacity:0.85;
+  }
+
+  /* ---------- generic section ---------- */
+  section{ padding:64px 6vw; max-width:1100px; margin:0 auto; }
+  .sheet-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .sheet-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--grid);
+  }
+  h2{
+    font-family:var(--font-display);
+    font-size:clamp(1.6rem,3.4vw,2.4rem);
+    margin:0 0 24px;
+    font-weight:600;
+  }
+  .lede{
+    max-width:640px;
+    color:var(--graphite);
+    font-size:1.02rem;
+  }
+
+  /* ---------- about dims ---------- */
+  .about-wrap{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+    align-items:start;
+  }
+  .dim-note{
+    border-left:2px solid var(--blueprint);
+    padding-left:20px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .dim-note div{ margin-bottom:14px; }
+  .dim-note b{ color:var(--blueprint); display:block; font-size:20px; font-family:var(--font-display); }
+
+  /* ---------- site log / experience ---------- */
+  .log-entry{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:24px;
+    padding:28px 0;
+    border-top:1px solid var(--grid);
+    position:relative;
+  }
+  .log-entry:last-child{ border-bottom:1px solid var(--grid); }
+  .log-date{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .log-date .pin{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:var(--accent);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  .log-role{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.25rem;
+    margin:0 0 4px;
+  }
+  .log-org{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--blueprint-light);
+    margin-bottom:14px;
+  }
+  .log-body ul{
+    margin:0;
+    padding-left:18px;
+    color:var(--graphite);
+    font-size:0.95rem;
+  }
+  .log-body li{ margin-bottom:6px; }
+
+  /* ---------- toolkit ---------- */
+  .toolkit-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1px;
+    background:var(--blueprint);
+    border:1px solid var(--blueprint);
+  }
+  .tool-card{
+    background:var(--paper);
+    padding:22px;
+  }
+  .tool-card h3{
+    font-family:var(--font-mono);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:0.1em;
+    color:var(--accent);
+    margin:0 0 14px;
+  }
+  .tool-card ul{ margin:0; padding:0; list-style:none; }
+  .tool-card li{
+    font-size:0.92rem;
+    padding:6px 0;
+    border-top:1px dashed var(--grid);
+  }
+  .tool-card li:first-child{ border-top:none; }
+
+  /* ---------- education ---------- */
+  .edu-block{
+    border:1px solid var(--blueprint);
+    padding:28px;
+    margin-bottom:20px;
+  }
+  .edu-block h3{
+    font-family:var(--font-display);
+    font-size:1.3rem;
+    margin:0 0 6px;
+  }
+  .edu-meta{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:10px;
+  }
+  .pub{
+    margin-top:14px;
+    padding-top:14px;
+    border-top:1px dashed var(--grid);
+    font-size:0.92rem;
+    color:var(--graphite);
+  }
+  .pub .k{
+    font-family:var(--font-mono);
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--accent);
+    display:block;
+    margin-bottom:6px;
+  }
+
+  /* ---------- footer / contact title block ---------- */
+  footer{
+    border-top:2px solid var(--blueprint);
+    padding:48px 6vw 60px;
+  }
+  .foot-wrap{
+    max-width:1100px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:30px;
+  }
+  .foot-wrap h2{ margin-bottom:8px; }
+  .contact-list{
+    font-family:var(--font-mono);
+    font-size:13px;
+  }
+  .contact-list div{ margin-bottom:8px; }
+  .contact-list a{ text-decoration:none; border-bottom:1px solid var(--accent); }
+  .rev{
+    font-family:var(--font-mono);
+    font-size:10px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  @media (max-width:720px){
+    .tb-grid{ grid-template-columns:repeat(2,1fr); }
+    .tb-cell:nth-child(2){ border-right:none; }
+    .about-wrap{ grid-template-columns:1fr; }
+    .log-entry{ grid-template-columns:1fr; }
+    .compass{ display:none; }
+  }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sheet grid-bg">
+  <div class="titleblock">
+    <div class="tb-top">
+      <span><span class="label">Sheet —</span> 01 / Profil</span>
+      <span><span class="label">Lokasi —</span> Cikarang, Bekasi, Jawa Barat</span>
+      <span><span class="label">Status —</span> Available for placement</span>
+    </div>
+
+    <svg class="compass" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="30" stroke="#1C3A5E" stroke-width="1"/>
+      <path d="M32 6 L37 32 L32 58 L27 32 Z" fill="#1C3A5E"/>
+      <path d="M32 6 L37 32 L32 20 Z" fill="#E35B27"/>
+      <text x="32" y="16" text-anchor="middle" font-family="IBM Plex Mono" font-size="7" fill="#1C3A5E">N</text>
+    </svg>
+
+    <h1 class="name">Aqsha Ilham<br>Fatahillah</h1>
+    <div class="role-line">Project Site Coordinator — Perencanaan Wilayah &amp; Kota → Engineering / Konstruksi</div>
+
+    <div class="tb-grid">
+      <div class="tb-cell">
+        <span class="k">Disiapkan oleh</span>
+        <span class="v">Aqsha Ilham Fatahillah</span>
+      </div>
+      <div class="tb-cell">
+        <span class="k">Institusi</span>
+        <span class="v">Institut Teknologi Sains Bandung</span>
+      </div>
+      <div class="tb-cell">
+        <span class="k">Skala</span>
+        <span class="v">1 : Karier, 2019 — sekarang</span>
+      </div>
+      <div class="tb-cell">
+        <span class="k">Revisi</span>
+        <span class="v">Jul 2026</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about" class="reveal">
+  <div class="sheet-label">Sheet 02 — Ringkasan</div>
+  <div class="about-wrap">
+    <div>
+      <h2>Dari peta perencanaan wilayah<br>ke lapangan konstruksi.</h2>
+      <p class="lede">
+        Sarjana Perencanaan Wilayah dan Kota yang membawa cara berpikir spasial —
+        membaca site plan, memahami tata guna lahan, menyusun dokumen perizinan —
+        ke dalam pekerjaan lapangan sehari-hari: mengoordinasikan proyek engineering
+        dan konstruksi, mengawal kepatuhan K3, dan menjaga komunikasi tetap lancar
+        antara klien, kontraktor, dan tim di lapangan.
+      </p>
+      <p class="lede">
+        Terbiasa bekerja dengan target dan siap ditempatkan di seluruh lokasi
+        operasional perusahaan.
+      </p>
+    </div>
+    <div class="dim-note">
+      <div><b>6</b> penempatan kerja sejak 2023</div>
+      <div><b>3.19</b> IPK, Perencanaan Wilayah &amp; Kota</div>
+      <div><b>1</b> publikasi jurnal ilmiah</div>
+      <div><b>2</b> periode kepemimpinan organisasi</div>
+    </div>
+  </div>
+</section>
+
+<section id="log" class="reveal">
+  <div class="sheet-label">Sheet 03 — Catatan Lapangan (Pengalaman Kerja)</div>
+  <h2>Riwayat Penempatan</h2>
+
+  <div class="log-entry">
+    <div class="log-date">
+      <div class="pin">● North Cikarang</div>
+      Apr 2026 — Sekarang<br>4 bln · Hybrid
+    </div>
+    <div class="log-body">
+      <div class="log-role">Project Site Coordinator</div>
+      <div class="log-org">PT Zixu Indonesia Engineering</div>
+      <ul>
+        <li>Mengoordinasikan pelaksanaan proyek engineering &amp; konstruksi sesuai target waktu, kualitas, dan standar keselamatan.</li>
+        <li>Memastikan aktivitas kerja sesuai metode kerja, izin kerja (work permit), dan prosedur K3.</li>
+        <li>Memonitor progres harian dan menyusun laporan perkembangan proyek untuk manajemen &amp; klien.</li>
+        <li>Mendukung pelaksanaan instalasi, pengelasan, perpipaan, dan pekerjaan sipil sesuai ruang lingkup proyek.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-date">
+      <div class="pin">● Cikarang Selatan</div>
+      Jan — Nov 2025<br>11 bln · Hybrid
+    </div>
+    <div class="log-body">
+      <div class="log-role">Project &amp; Coordination Staff</div>
+      <div class="log-org">PT. Surya Fortuna Konsultan</div>
+      <ul>
+        <li>Menyusun dokumen teknis &amp; legal lingkungan (AMDAL, UKL-UPL, Rintek LB3, Pertek Air Limbah).</li>
+        <li>Berkoordinasi dengan DLH, KLHK, laboratorium uji, dan tim teknis internal (Produksi, Engineering, HSE).</li>
+        <li>Menyusun laporan mingguan dan bulanan progres lapangan dan dokumentasi.</li>
+        <li>Membuat peta citra, site plan, dan gambar teknis DED TPS LB3.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-date">
+      <div class="pin">● Kabupaten Bekasi</div>
+      Agu — Nov 2024<br>4 bln · Part-time
+    </div>
+    <div class="log-body">
+      <div class="log-role">Enumerator</div>
+      <div class="log-org">Kementerian Koperasi dan UKM (KemenKop UKM)</div>
+      <ul>
+        <li>Melakukan pendataan lengkap pelaku UMKM Kabupaten Bekasi tahun 2024.</li>
+        <li>Berinteraksi langsung dengan pelaku usaha dan stakeholder lokal untuk melengkapi data.</li>
+        <li>Mengumpulkan data sesuai target yang disepakati dalam perjanjian kerja.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-date">
+      <div class="pin">● Apartemen Meikarta</div>
+      Mei — Agu 2024<br>4 bln · On-site
+    </div>
+    <div class="log-body">
+      <div class="log-role">Field Supervisor</div>
+      <div class="log-org">PT. Sumaputra Perkasa Abadi</div>
+      <ul>
+        <li>Mengawasi aktivitas lapangan harian dan memonitor progres pekerjaan sesuai jadwal.</li>
+        <li>Berkoordinasi dengan mandor dan pekerja dalam pengelolaan kegiatan lapangan.</li>
+        <li>Memastikan penerapan K3L selama aktivitas konstruksi berlangsung.</li>
+        <li>Menyusun laporan harian dan mingguan terkait progres dan kendala lapangan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="log-entry">
+    <div class="log-date">
+      <div class="pin">● Bandung</div>
+      Okt — Des 2023<br>3 bln · On-site
+    </div>
+    <div class="log-body">
+      <div class="log-role">Surveyor</div>
+      <div class="log-org">Institut Teknologi Bandung (SAPPD)</div>
+      <ul>
+        <li>Melaksanakan survei lapangan tata guna lahan dan lingkungan untuk dokumen perencanaan wilayah.</li>
+        <li>Mengumpulkan, validasi, dan verifikasi data spasial &amp; non-spasial terhadap kondisi eksisting.</li>
+        <li>Melakukan wawancara lapangan dengan masyarakat dan aparat setempat.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="toolkit" class="reveal">
+  <div class="sheet-label">Sheet 04 — Instrumen &amp; Kompetensi</div>
+  <h2>Toolkit</h2>
+  <div class="toolkit-grid">
+    <div class="tool-card">
+      <h3>Software / Instrumen</h3>
+      <ul>
+        <li>ArcGIS</li>
+        <li>AutoCAD</li>
+        <li>SketchUp</li>
+        <li>Google Earth &amp; GPS Handheld</li>
+        <li>Microsoft Excel (Data &amp; Reporting)</li>
+        <li>Microsoft Word &amp; PowerPoint</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <h3>Kompetensi Teknis</h3>
+      <ul>
+        <li>Pemetaan tata guna lahan &amp; lingkungan</li>
+        <li>Survei lapangan &amp; pengambilan data</li>
+        <li>Perizinan lingkungan (AMDAL, UKL-UPL)</li>
+        <li>Site supervision &amp; kepatuhan K3</li>
+        <li>Pengelolaan database proyek</li>
+        <li>Monitoring program CSR</li>
+      </ul>
+    </div>
+    <div class="tool-card">
+      <h3>Soft Skills</h3>
+      <ul>
+        <li>Kepemimpinan &amp; kerja sama tim</li>
+        <li>Komunikasi lintas stakeholder</li>
+        <li>Pemecahan masalah &amp; berpikir kritis</li>
+        <li>Manajemen waktu &amp; multitasking</li>
+        <li>Negosiasi</li>
+        <li>Pengambilan keputusan</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="sheet-label">Sheet 05 — Pendidikan &amp; Organisasi</div>
+  <h2>Rekam Akademik</h2>
+
+  <div class="edu-block">
+    <h3>Institut Teknologi Sains Bandung</h3>
+    <div class="edu-meta">Perencanaan Wilayah dan Kota · 2019 — 2025 · IPK 3.19 / 4.0</div>
+    <p style="margin:0; color:var(--graphite); font-size:0.95rem;">
+      Ketua Himpunan Mahasiswa PWK (2022–2023) — memimpin organisasi dengan lebih dari
+      100 anggota aktif, merancang program kerja tahunan, meningkatkan partisipasi
+      mahasiswa hingga 40%. Sebelumnya menjabat Staf Departemen Hubungan Luar HMPWK
+      dan Staf Komisi II MPM KM ITSB (2020–2022).
+    </p>
+    <div class="pub">
+      <span class="k">Publikasi Jurnal</span>
+      Pengaruh Pembangunan Perumahan Terhadap Alih Fungsi Lahan dan Kondisi Sosial
+      Ekonomi Petani — Studi Kasus Desa Sukaragam, Kecamatan Serang Baru, Kabupaten Bekasi.
+    </div>
+  </div>
+
+  <div class="edu-block">
+    <h3>SMAN 1 Serang Baru</h3>
+    <div class="edu-meta">Jurusan MIPA · Kabupaten Bekasi, Jawa Barat · 2016 — 2019</div>
+    <p style="margin:0; color:var(--graphite); font-size:0.95rem;">
+      Penghargaan: Ketua Pelaksana Pentas Seni EKSIS SERU.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <div>
+      <div class="sheet-label" style="margin-bottom:10px;">Sheet 06 — Kontak</div>
+      <h2>Mari berkoordinasi.</h2>
+      <div class="rev">Dokumen ini disusun sebagai portofolio profesional — Rev. Juli 2026</div>
+    </div>
+    <div class="contact-list">
+      <div>✉ <a href="mailto:aqshailham28@gmail.com">aqshailham28@gmail.com</a></div>
+      <div>☎ 0831-5176-5866</div>
+      <div>📍 Cikarang, Bekasi, Jawa Barat</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  items.forEach(i => io.observe(i));
+</script>
+
+</body>
+</html>
